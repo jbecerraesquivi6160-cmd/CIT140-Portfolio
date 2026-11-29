@@ -1,6 +1,11 @@
 # CIT 140 · Systems Analysis and Design — Analyst Portfolio
 Jose Becerra
 
+## Week 9 - Proposed Archive Service Design
+* [Week 9 Design Packet (PDF)](./Becerra_Jose_CIT140_Week09_Design.pdf)
+* [Week 9 Design Source (Editable HTML)](./Becerra_Jose_CIT140_Week09_Design.html)
+* [Week 9 Mission Receipt](./Week09_Mission_Receipt.pdf)
+
 ## Week 8 · Client Portfolio Review Packet
 * [Week 8 Portfolio Packet (PDF)](./Becerra_Jose_CIT140_Week08_Portfolio_Packet.pdf)
 * [Week 8 Portfolio Packet (Word Editable)](./Becerra_Jose_CIT140_Week08_Portfolio_Packet.docx)
