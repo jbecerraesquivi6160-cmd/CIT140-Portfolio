@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 9 editable client design packet</title><style>body{font:17px/1.65 Arial,sans-serif;color:#16313b;background:#eff4f4;max-width:920px;margin:auto;padding:25px}section{background:white;border:1px solid #93aeb8;padding:25px;margin:22px 0}h1,h2{line-height:1.2}button{padding:13px;background:#143d4c;color:white;border:1px solid #143d4c;margin:8px;cursor:pointer}a{color:#065b70}[contenteditable]{padding:18px;min-height:160px;border:2px dashed #568490;background:#f5fafb;white-space:pre-wrap;overflow-wrap:anywhere}[contenteditable]:focus{outline:3px solid #97521c}header{background:#fff;padding:20px} @media print{body{background:white;padding:0;font-size:11pt}header button,#status,.help{display:none}[contenteditable]{border:0;background:white;padding:0}section{break-before:page;border:0;padding:0}section h2{break-after:avoid}}</style></head><body><header><h1>Proposed archive service design</h1><p contenteditable="true" aria-label="Your name and design title">Jose Becerra · November 28, 2026 · Proposed Archive Request Service Design · Proposed</p><p class="help">Replace every prompt below. Use numbered steps or states, named roles, information, decisions and next actions. This editable text route has the same requirements as the diagram route. The browser does not save your typing automatically.</p><button id="save">Save editable HTML</button><button id="print">Print / Save PDF</button><p id="status" role="status">Filled HTML downloaded. Rename it with your name, save it in Week09/Artifact, and reopen the copy to check it.</p></header><section><h2>01 Choice</h2><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="01 Choice"><div>APPROACH SELECTION &amp; TRADEOFF ANALYSIS (APPROACH B)</div>1. Archive Problem and Boundary:
+- Problem: Currently, an archive request can be handed to a runner before desk staff verify its destination and reference code against the directory. As a result, staff lose time locating misrouted requests or requesting corrections after dispatch. (Note: No baseline error rate or service-time metrics are supplied in the case facts).
+- Boundary: The service begins when a requester submits a request at the service desk and ends either when the request is delivered to and acknowledged by the correct destination keeper, or when it is returned to the requester for clarification. Retrieving physical archive contents, processing payments, and replacing archive machinery are strictly outside this design boundary.
+
+2. Comparison of Approaches A and B Against Needs and Limits:
+- Approach A (Improve the existing register): Retains the current shared spreadsheet and paper slip handoff while adding explicit required fields, manual staff directory checks, clearer status rules, and delivery acknowledgment. It aligns with current limits because staff already know the tool, the service continues without disruption, and no unapproved software implementation is needed. However, it still relies on repeated manual coordination and carries a higher risk of human error (such as accidentally exposing requester contact details on paper slips handed to runners).
+- Approach B (Propose a small request interface): Introduces a structured digital form, review/status view, and correction log backed by a shared request record. It directly addresses client needs by guiding data entry, enforcing directory checks before dispatch, preserving an immutable correction history, and restricting role-based visibility (hiding requester contact details from runners). Under practical limits, it keeps the existing directory as the reference source, supports keyboard navigation, and uses plain text labels rather than color alone, though it requires future Archive Council approval, implementation, and staff training. (No cost, time-saving metrics, vendor contracts, or automatic directory integrations are assumed).
+
+3. Chosen Approach:
+I choose Approach B (Propose a small request interface).
+
+4. Tradeoff Explanation:
+By choosing Approach B, the service gains stronger data quality controls, automatic role-based privacy (protecting contact details from runners), and a reliable audit trail for corrections before dispatch. The primary tradeoff is higher implementation complexity: unlike Approach A, which could be adopted immediately using familiar spreadsheets, Approach B requires formal authorization from the Archive Council, technical implementation by the service team, and staff training while maintaining uninterrupted service during transition.</div></section><section><h2>02 Design</h2><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="02 Design">PROPOSED MODEL: Small Request Interface (Approach B)
+
+1. System Overview &amp; Shared Request Record:
+The proposed service replaces the loose paper-slip handoff with a lightweight, keyboard-accessible digital request interface backed by a centralized Shared Request Record. All states and errors use clear, plain text labels rather than relying on color alone.
+
+2. Roles, Access &amp; Visibility (AR-05):
+- Requester: Submits request details and receives clear status updates or next-action instructions for clarification. Cannot edit records directly once submitted.
+- Desk Clerk: Full view and edit access. Enters requests, validates fields against the existing directory, manages clarifications, and logs corrections. Only role permitted to view Requester Contact details.
+- Runner: Restricted delivery view (accessible via terminal/slip without contact info). Sees only Request ID, Archive Reference, Destination, and Delivery Status. Requester Contact is strictly hidden.
+- Destination Keeper: Destination queue view. Sees Request ID, Archive Reference, Destination, and Status. Has action control to acknowledge receipt or flag a routing/information issue.
+
+3. Labeled States &amp; Audit Trail (AR-04):
+Every state transition automatically records the staff member's role/name and timestamp:
+- [Draft / Intake]: Clerk enters Requester, Contact, Reference, Destination, and Summary; system auto-generates a unique Request ID.
+- [Awaiting Clarification]: Assigned when required fields are missing or the Reference/Destination fails directory verification.
+- [Ready for Dispatch]: Assigned only after all 6 fields are complete and verified against the directory.
+- [In Delivery]: Assigned when a Runner claims/picks up the validated request.
+- [Received / Acknowledged]: Final state when the Destination Keeper confirms receipt.
+- [Returned / Exception]: Assigned if the Destination Keeper flags an issue post-dispatch.
+
+4. Normal Route (Happy Path):
+Step 1: Requester submits request details at the desk.
+Step 2: Desk Clerk enters Requester, Contact, Reference, Destination, and Summary into the form; interface assigns Request ID.
+Step 3: System checks for non-blank fields; Desk Clerk verifies Reference-to-Destination match against the existing directory.
+Step 4: Validation passes. Desk Clerk sets status to [Ready for Dispatch] (logged with clerk ID and timestamp).
+Step 5: Runner views the restricted dispatch queue (hiding Contact details), accepts the task (status updates to [In Delivery]), and transports the request to the designated Keeper.
+Step 6: Destination Keeper verifies physical/record handoff and clicks "Acknowledge Receipt," updating status to [Received / Acknowledged] with keeper ID and timestamp.
+
+5. Clarification &amp; Correction Route (Exception Path):
+Step 1: During intake/verification, the interface detects a missing field (e.g., blank Destination) or the Desk Clerk finds an unknown/mismatched Reference in the directory.
+Step 2: Interface blocks the [Ready for Dispatch] state and displays a plain-text error message specifying the missing/invalid field.
+Step 3: Desk Clerk sets status to [Awaiting Clarification] and uses the Contact field (visible only to the clerk) to notify the Requester of the required correction.
+Step 4: When the Requester supplies the corrected details, the Desk Clerk opens the immutable Correction Log and appends a new entry containing the new values, reason, clerk ID, and timestamp—preserving the original entry untouched.
+Step 5: Once re-verified against the directory, the request transitions to [Ready for Dispatch] and follows Steps 5–6 of the Normal Route.</div></section><section><h2>03 Traceability</h2><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="03 Traceability">REQUIREMENTS TRACEABILITY (AR-01 to AR-06)
+
+- AR-01:
+  * Source: W09-S02 / W09-S01 (Owner: Desk clerk).
+  * Design Element: Intake Form &amp; Shared Request Record (auto-generated Request ID + 5 required input fields: Requester, Contact, Reference, Destination, Summary).
+  * Reason: Eliminates row-number dependency and ensures every request is uniquely identifiable across handoffs.
+  * Proposed Check: Confirm N01 contains all six populated fields and that staff can retrieve the exact record using only Request ID Q-241 after handoff.
+
+- AR-02:
+  * Source: W09-S02 / W09-S01 (Owner: Desk clerk).
+  * Design Element: Pre-Dispatch Validation Gate &amp; [Awaiting Clarification] state.
+  * Reason: Prevents unverified or incomplete requests from reaching runners, directly solving the core routing bottleneck.
+  * Proposed Check: Verify that E01 (blank Destination, unknown Reference CK-099) is blocked from entering [Ready for Dispatch], displays a clear next action, and logs the correction separately.
+
+- AR-03:
+  * Source: W09-S02 / W09-S03 (Owner: Runner and destination keeper).
+  * Design Element: Handoff Role Assignment ([In Delivery] state) &amp; Keeper "Acknowledge Receipt" action ([Received / Acknowledged] state).
+  * Reason: Establishes explicit custody accountability at each transfer point instead of informal outgoing trays.
+  * Proposed Check: Audit N01 from intake to completion to confirm a reviewer can trace custody from Desk Clerk to Runner to East Records Keeper with a recorded acknowledgment timestamp.
+
+- AR-04:
+  * Source: W09-S02 / W09-S01 (Owner: Iona).
+  * Design Element: Explicit State Machine ([Awaiting Clarification], [Ready for Dispatch], [In Delivery], [Received / Acknowledged]) &amp; Append-Only Audit/Correction Log.
+  * Reason: Replaces inconsistent free-text status notes with standardized states, staff attribution, timestamps, and preserved history.
+  * Proposed Check: Confirm the interface clearly distinguishes all required status labels and verify that E01 retains its original CK-099/blank entry alongside the appended CK-042/East Records correction.
+
+- AR-05:
+  * Source: W09-S02 / W09-S03 (Owner: Iona and desk clerk).
+  * Design Element: Role-Based View Filtering (Desk View vs. Restricted Runner View).
+  * Reason: Protects requester privacy by restricting contact details strictly to the desk role responsible for clarification.
+  * Proposed Check: Inspect the field-visibility matrix and confirm the Runner's view/slip displays Request ID, Reference, Destination, and Status while excluding Requester Contact.
+
+- AR-06:
+  * Source: W09-S02 / W09-S04 (Owner: Desk and runner representatives).
+  * Design Element: Accessible Interface Layout (plain-text status/error labels, logical tab order, full keyboard navigation, non-color-dependent cues).
+  * Reason: Ensures operational usability and compliance with accessibility constraints for all staff.
+  * Proposed Check: Verify a reviewer can read all routes and error states without relying on color, confirm prototype labels define control order/keyboard behavior, and verify the process model includes accessible staff instructions.
+
+SYSTEM COMPARISON SUMMARY:
+- Current vs. Proposed: Moves from an unvalidated spreadsheet + paper slip workflow with free-text status updates to a gated digital request record with enforced pre-dispatch directory checks, structured states, and formal keeper acknowledgment.
+- Data Quality: Enforces mandatory fields and directory matching before dispatch, and replaces silent overwrites with an append-only correction history.
+- Role Access: Transitions from shared open-access spreadsheets/slips (where runners see everything) to role-scoped views where Requester Contact is isolated to the Desk Clerk.</div></section><section><h2>04 Walkthroughs</h2><div contenteditable="true" role="textbox" aria-multiline="true" aria-label="04 Walkthroughs">N01 WALKTHROUGH (Normal Complete Request: Q-241)
+- Actual Route:
+  1. Requester Tessa Rowe submits request at the desk (Contact: desk mailbox T-14, Reference: CK-042, Destination: East Records, Summary: copy of gate maintenance record).
+  2. Desk Clerk enters all 5 fields into the interface; system generates ID Q-241.
+  3. Desk Clerk checks the directory: CK-042 maps to East Records (active). All 6 fields pass validation.
+  4. Desk Clerk sets status to [Ready for Dispatch] (logged with clerk ID and timestamp).
+  5. Runner views Q-241 on the Runner View (seeing ID, CK-042, East Records, Status; Contact T-14 is hidden), accepts delivery ([In Delivery]), and delivers to East Records.
+  6. East Records Keeper confirms receipt and clicks Acknowledge ([Received / Acknowledged] with keeper ID and timestamp).
+- Expected Outcome: Q-241 reaches East Records without delay, Runner never sees mailbox T-14, and full custody history is logged.
+- Gap Analysis: None. All six requirements (AR-01 through AR-06) are satisfied in the normal flow.
+- Revision / Supported No-Change: Supported no-change; the proposed design handles N01 cleanly without needing workflow modification.
+
+E01 WALKTHROUGH (Incomplete Exception Request: Q-242)
+- Route Before Supplied Correction:
+  1. Requester Daro Lin submits request at the desk (Contact: desk mailbox D-08, Reference: CK-099, Destination: blank, Summary: copy of gate maintenance record).
+  2. Desk Clerk enters data; system assigns ID Q-242.
+  3. Pre-dispatch validation fails: Destination is blank and Reference CK-099 is not found in the directory.
+  4. Interface blocks [Ready for Dispatch] and shows a plain-text error ("Missing Destination; Reference CK-099 not in directory").
+  5. Desk Clerk sets status to [Awaiting Clarification] (logged with clerk ID/timestamp) and uses mailbox D-08 (visible only to the clerk) to request clarification from Daro Lin.
+  6. Pre-Correction Record State: ID Q-242 | Requester: Daro Lin | Contact: desk mailbox D-08 | Original Reference: CK-099 | Original Destination: [blank] | Status: [Awaiting Clarification].
+- Route After Supplied Correction:
+  7. Daro Lin replies with Reference CK-042 and Destination East Records.
+  8. Desk Clerk opens Q-242 and submits a Correction Entry rather than overwriting the original fields.
+  9. Post-Correction Record State: Original entry (CK-099 / blank) remains preserved in the audit log; active fields update to Reference: CK-042 and Destination: East Records, linked to Correction Log Entry #1 (clerk ID, timestamp, reason: "Requester supplied valid code and destination").
+  10. Desk Clerk verifies CK-042 -&gt; East Records in the directory, sets status to [Ready for Dispatch], and completes delivery via Runner and East Records Keeper acknowledgment.
+- Outcome: Misrouted dispatch is prevented, original error data is preserved for auditability, and Q-242 is delivered accurately after correction.
+- Gap Analysis: Minor operational gap exists if the requester delays responding to clarification, as no automated reminder timer is defined yet.
+- Revision: Add an explicit "Clarification Follow-Up / Aging" flag in the Desk Clerk queue so requests remaining in [Awaiting Clarification] past one shift are reviewed by the clerk.
+
+ASSUMPTIONS, RISKS &amp; NEXT CHECKS
+- Assumptions: The existing directory remains the authoritative source for manual clerk lookup (no live API integration is assumed); Archive Council will authorize the operational change before deployment.
+- Risks: Staff may revert to informal paper handoffs during transition if training is incomplete, or clerks might accidentally bypass directory checks if confirmation is not enforced in the UI.
+- Next Checks:
+  1. Conduct a usability and keyboard-navigation walkthrough (AR-06) with desk and runner representatives using a clickable wireframe.
+  2. Present the design to service lead Iona Venn and the Archive Council for operational approval and transition planning.</div></section><script>document.getElementById('save').addEventListener('click',()=>{const source='<!doctype html>'+document.documentElement.outerHTML;const u=URL.createObjectURL(new Blob([source],{type:'text/html'}));const a=document.createElement('a');a.href=u;a.download='Lastname_Firstname_CIT140_Week09_Design.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);document.getElementById('status').textContent='Filled HTML downloaded. Rename it with your name, save it in Week09/Artifact, and reopen the copy to check it.';});document.getElementById('print').addEventListener('click',()=>print());</script></body></html>
