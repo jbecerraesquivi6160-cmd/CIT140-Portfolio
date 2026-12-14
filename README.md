@@ -1,5 +1,18 @@
 # CIT 140 · Systems Analysis and Design — Analyst Portfolio
 Jose Becerra
+## Weeks 10–11 · Safeguards, Acceptance Testing & Design Review
+
+* [Week 10–11 Design Review Packet (PDF)](Week10-11/Becerra_Jose_CIT140_Week10-11_Design_Review.pdf)
+* [Week 10–11 Design Review Source (Editable HTML)](Week10-11/Becerra_Jose_CIT140_Week10-11_Design_Review.html)
+* [Week 10–11 Marked Service Design — K-01 to K-04 (PDF)](Week10-11/Becerra_Jose_CIT140_Week10-11_Marked_Design.pdf)
+* [Week 10–11 Marked Service Design — K-01 to K-04 (Editable HTML)](Week10-11/Becerra_Jose_CIT140_Week10-11_Marked_Design.html)
+
+**Summary of Safeguards & Review Findings:**
+* **RG-01 / K-01 (Routing & Data Quality):** Mandatory pre-dispatch Archive Directory lookup blocks `[Ready for Dispatch]` on unverified references or destinations.
+* **RG-02 / K-02 (Contact Privacy):** Strict role-scoped masking hides Requester Contact details (`[RESTRICTED — DESK CLERK ONLY]`) in `Runner View`.
+* **RG-03 / K-03 (Handoff & Audit Integrity):** Dual-step custody confirmation restricts `[Received / Acknowledged]` exclusively to authenticated `Destination Keepers` with append-only timestamps.
+* **RG-04 / K-04 (Service Continuity):** Numbered `Offline Continuity Slips` (`OFF-001+`) with masked Runner coupons and a 2-hour `[BACKFILLED — OFFLINE OUTAGE]` reconciliation rule close the temporary outage gap.
+* **Client Recommendation (for Iona Venn):** **Ready for Controlled Transition Planning (Pilot Stage)** pending the pre-pilot `AT-06` offline tabletop drill.
 
 ## Week 9 - Proposed Archive Service Design
 * [Week 9 Design Packet (PDF)](./Becerra_Jose_CIT140_Week09_Design.pdf)
