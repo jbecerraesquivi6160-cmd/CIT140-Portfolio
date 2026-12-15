@@ -2,10 +2,10 @@
 Jose Becerra
 ## Weeks 10–11 · Safeguards, Acceptance Testing & Design Review
 
-* [Week 10–11 Design Review Packet (PDF)](Week10-11/Becerra_Jose_CIT140_Week10-11_Design_Review.pdf)
-* [Week 10–11 Design Review Source (Editable HTML)](Week10-11/Becerra_Jose_CIT140_Week10-11_Design_Review.html)
-* [Week 10–11 Marked Service Design — K-01 to K-04 (PDF)](Week10-11/Becerra_Jose_CIT140_Week10-11_Marked_Design.pdf)
-* [Week 10–11 Marked Service Design — K-01 to K-04 (Editable HTML)](Week10-11/Becerra_Jose_CIT140_Week10-11_Marked_Design.html)
+* [Week 10–11 Design Review Packet (PDF)](./Becerra_Jose_CIT140_Week10-11_Design_Review.pdf)
+* [Week 10–11 Design Review Source (Editable HTML)](./Becerra_Jose_CIT140_Week10-11_Design_Review.html)
+* [Week 10–11 Marked Service Design — K-01 to K-04 (PDF)](./Becerra_Jose_CIT140_Week10-11_Marked_Design.pdf)
+* [Week 10–11 Marked Service Design — K-01 to K-04 (Editable HTML)](./Becerra_Jose_CIT140_Week10-11_Marked_Design.html)
 
 **Summary of Safeguards & Review Findings:**
 * **RG-01 / K-01 (Routing & Data Quality):** Mandatory pre-dispatch Archive Directory lookup blocks `[Ready for Dispatch]` on unverified references or destinations.
