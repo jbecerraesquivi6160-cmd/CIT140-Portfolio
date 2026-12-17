@@ -1,5 +1,10 @@
 # CIT 140 · Systems Analysis and Design — Analyst Portfolio
 Jose Becerra
+## Week 12 · First Trial Plan
+
+* [First Trial Plan (PDF)](./Becerra_Jose_CIT140_First_Trial_Plan.pdf)
+* [First Trial Plan (Word Editable)](./Becerra_Jose_CIT140_First_Trial_Plan.docx)
+
 ## Weeks 10–11 · Safeguards, Acceptance Testing & Design Review
 
 * [Week 10–11 Design Review Packet (PDF)](./Becerra_Jose_CIT140_Week10-11_Design_Review.pdf)
