@@ -5,12 +5,12 @@ Jose Becerra
 - [Final Client Handoff Report (PDF)](./Becerra_Jose_CIT140_Final_Report.pdf)
 - [Final Client Handoff Report (Editable Word)](./Becerra_Jose_CIT140_Final_Report.docx)
 - [Client Briefing Slides (PDF)](./Becerra_Jose_CIT140_Final_Slides.pdf)
-- [Recorded Client Briefing (3–5 Min Video)](https://drive.google.com/file/d/1e2tW88Hk-smz6jEMCB7oOhBRho-MMjjh/view?usp=drive_link))
+- [Recorded Client Briefing (3–5 Min Video)](https://drive.google.com/file/d/1e2tW88Hk-smz6jEMCB7oOhBRho-MMjjh/view?usp=drive_link)
 - [Accessible Briefing Transcript](./Becerra_Jose_CIT140_Briefing_Transcript.txt)
   
 ## Career Note
 
-- **Target Role:** [Associate Business Systems Analyst — Entry Level](https://indeed.com)
+- **Target Role:** [Systems Support Analyst II — County of San Bernardino](https://www.monster.com/job-openings/systems-support-analyst-ii-san-bernardino-ca--7623e888-96ee-45e7-be79-35a63df99bc8)
 - **Three Core Skills I Bring:**
   1. **Requirements Analysis & Process Modeling:** Translating stakeholder pain points into validated functional specifications (`AR-01`–`AR-06`) and structured data/process flows.
   2. **Risk Mitigation & Privacy-by-Design:** Designing role-scoped access controls (`K-02`), pre-dispatch validation gates (`K-01`), and append-only audit trails (`K-03`).
