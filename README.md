@@ -7,7 +7,6 @@ Jose Becerra
 - [Client Briefing Slides (PDF)](./Becerra_Jose_CIT140_Final_Slides.pdf)
 - [Recorded Client Briefing (3–5 Min Video)](https://drive.google.com/file/d/1e2tW88Hk-smz6jEMCB7oOhBRho-MMjjh/view?usp=drive_link))
 - [Accessible Briefing Transcript](./Becerra_Jose_CIT140_Briefing_Transcript.txt)
-- [Final Mission Receipt](./Final_Mission_Receipt.pdf)
   
 ## Career Note
 
