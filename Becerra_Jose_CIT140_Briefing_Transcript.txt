@@ -1,0 +1,32 @@
+Slide 1: Northbridge Civic Archive — Small Request Service Handoff
+	CIT 140 Final Client Briefing | Prepared for Iona Venn (Lead Archivist) | By Jose Becerra
+	Core Problem: Paper forms, unverified references, and manual logs cause misrouted items, exposed patron contact details, and lost custody accountability.
+	Recommended Solution: Approach B (Small Request Interface) — A role-based browser desk console and mobile runner queue for a phased pilot rollout.
+	Why Approach B: Eliminates handwritten routing errors, enforces role-scoped privacy, and requires minimal staff retraining without disrupting catalog storage.
+
+Slide 2: Meeting the Six Client Requirements (R-01 to R-06)
+	R-01 (Intake & Validation): Guided intake form validates required fields and blocks incomplete submissions.
+	R-02 (Directory Routing): Pre-dispatch Archive Directory lookup verifies item references and destinations before dispatch.
+	R-03 (Role-Scoped Privacy): Masking hides requester contact info ([RESTRICTED — DESK CLERK ONLY]) from Runners.
+	R-04 (Chain-of-Custody Audit): Dual-step confirmation records append-only UTC timestamps for every handoff.
+	R-05 (Accessibility): WCAG 2.1 AA compliance with semantic HTML, keyboard focus order, and >= 4.5:1 contrast.
+	R-06 (Service Continuity): Numbered Offline Continuity Slips (OFF-001+) preserve operations during outages.
+
+Slide 3: Design Walkthrough & Safeguard Highlight (K-02 & K-04)
+	Desk Clerk Console: Validates Archive Directory lookup (K-01) before unlocking [Ready for Dispatch].
+	Safeguard Highlight — K-02 (Contact Privacy): Prevents unauthorized exposure of patron phone numbers and emails in public corridors.
+	How K-02 Works: Runner View displays only Request ID, Item Reference, and Destination while masking contact details.
+	Additional Safeguards: K-03 locks custody confirmation to authenticated Destination Keepers; K-04 enforces a 2-hour offline reconciliation rule.
+
+Slide 4: Acceptance Testing & Actual Test Result (AT-02 & AT-06)
+	Testing Scope: 6 Acceptance Tests (AT-01 to AT-06) and 4 Independent Reviews (REV-01 to REV-04) across normal (N01) and exception (E01) paths.
+	Actual Test Result — AT-02 (Privacy Masking Verification): PASSED
+	Test Action & Outcome: Inspected Runner queue cards and detail drawers; zero PII leaked in UI or DOM ([RESTRICTED — DESK CLERK ONLY]).
+	Key Design Revision: Added K-04 Offline Continuity Slips (OFF-001+) after REV-04 identified a 2-hour outage gap (AT-06 scheduled pre-pilot).
+
+Slide 5: Recommendation & What Should Happen Next
+	Final Recommendation: Approve Approach B for Controlled Pilot Transition in the Main Reading Room.
+	Step 1 — Pre-Pilot Tabletop Drill (AT-06): Execute the 2-hour offline slip (OFF-001+) reconciliation drill with Desk Clerks and Runners.
+	Step 2 — Role Provisioning & Baseline Training: Configure Desk Clerk, Runner, and Keeper accounts and run a 45-minute walkthrough.
+	Step 3 — Controlled 2-Week Live Pilot: Launch for standard Reading Room requests with daily audit log reviews and zero-PII-leak monitoring.
+	Step 4 — Go/No-Go Sign-Off: Review pilot metrics with Iona Venn before expanding to all archive branches.
